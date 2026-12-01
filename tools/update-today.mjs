@@ -575,7 +575,7 @@ if (typeof h.banner === "string" && /harvest/i.test(h.banner) && h.harvest) {
    whatever is on the page alone. `null` means take it down. A string means
    put it up. Absent and null are different answers and are treated as
    different answers. */
-const NOTICE = /(<\/header>\n)(\n?<div class="notice">[\s\S]*?\n<\/div>\n)?/;
+const NOTICE = /(<\/header>\n)(\n?<div class="notice"[^>]*>[\s\S]*?\n<\/div>\n)?/;
 
 if ("banner" in h) {
   if (!NOTICE.test(html))
@@ -583,7 +583,7 @@ if ("banner" in h) {
   /* Past its "Hide after" date the bar comes down; hours.json keeps the text. */
   const msg = bannerShowing(h, todayISO);
   const bar = msg
-    ? `\n<div class="notice">\n  <div class="wrap">\n` +
+    ? `\n<div class="notice" role="region" aria-label="Notice">\n  <div class="wrap">\n` +
       `    <span class="notice-tag">Notice</span>\n` +
       `    <span class="notice-msg">${esc(msg)}</span>\n` +
       `  </div>\n</div>\n`
