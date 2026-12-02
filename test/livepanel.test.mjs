@@ -38,9 +38,16 @@ test("the pattern finds the panel and the stamp on this very page", () => {
   const META = eval(/var META = (\/.*\/);\n/.exec(src)[1]);
   const STAMP = eval(/var STAMP = (\/.*\/);\n/.exec(src)[1]);
   const r = REGION.exec(html);
-  assert.ok(r && /class="as">as of /.test(r[2]), "the panel on this page has no 'as of' where the script looks");
+  assert.ok(r, "the script cannot find the price panel on this page");
+  // Two honest states: with prices, the panel has its "as of" and the meta block its stamp; with no current
+  // price ("Call for today's price"), neither. Dec 2, 2026: demanding "as of" in both states let one stale
+  // feed block every later price run, so the page could never recover.
+  const noPrice = /class="nobid"/.test(r[2]);
+  if (noPrice) assert.ok(!/class="as">as of /.test(r[2]), "a no-price panel must not claim an 'as of' time");
+  else assert.ok(/class="as">as of /.test(r[2]), "the panel on this page has no 'as of' where the script looks");
   const m = META.exec(html);
   assert.ok(m, "no PRICE:meta block on this page");
+  if (noPrice) assert.ok(!/id="price-meta"/.test(m[1]), "a no-price page carries no price stamp");
   if (/id="price-meta"/.test(m[1])) {
     const s = STAMP.exec(m[1]);
     assert.ok(s && Number.isFinite(Date.parse(JSON.parse(s[1]).builtFrom)), "the stamp does not parse");
