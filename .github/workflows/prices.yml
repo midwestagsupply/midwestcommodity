@@ -353,9 +353,6 @@ jobs:
       - name: Statutory notices
         run: node tools/check-notices.mjs
 
-      - name: Test the guards
-        run: node --test test/*.test.mjs
-
       - name: Read the feed and render the panel
         run: node tools/update-prices.mjs
 
@@ -387,6 +384,10 @@ jobs:
       - name: Date the sitemap
         continue-on-error: true
         run: node tools/update-sitemap.mjs
+
+      # Tests run on the page this run just built, so an odd old page can't freeze prices (Dec 2, 2026).
+      - name: Test the guards
+        run: node --test test/*.test.mjs
 
       - name: Commit if it changed
         run: |
