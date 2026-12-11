@@ -1,6 +1,6 @@
 {
  "schema": "emmert-price-history/1",
- "updated": "2026-12-11T00:50:31.232Z",
+ "updated": "2026-12-11T01:00:36.865Z",
  "days": {
   "2026-10-19": {
    "Corn|October": 3.97,
@@ -433,14 +433,14 @@
    "Corn|July": 4.13
   },
   "2026-12-11": {
-   "Corn|December": 3.83,
-   "Corn|January": 3.95,
-   "Corn|February": 3.97,
-   "Corn|March": 4.05,
-   "Corn|April": 4.1,
-   "Corn|May": 4.12,
-   "Corn|June": 4.2,
-   "Corn|July": 4.2
+   "Corn|December": 3.74,
+   "Corn|January": 3.86,
+   "Corn|February": 3.88,
+   "Corn|March": 3.96,
+   "Corn|April": 4.02,
+   "Corn|May": 4.04,
+   "Corn|June": 4.12,
+   "Corn|July": 4.12
   }
  },
  "note": "Backfilled from this repository's own commit history of bids.json on 2026-08-31, and again on 2026-09-08 after the sessions of 1-8 September were found missing: tools/update-prices.mjs wrote this file on every run and the workflow's `git add` did not name it, so nothing was ever committed. Keys are EXCHANGE TRADE DATES, which roll at 19:00 Central, not calendar days; weekends hold no session. A snapshot is only filed when the board's own pricedAt falls inside the same trade date, so a frozen board contributes nothing. Every value is the last cash price posted in that session, read from the file as it was committed. Nothing estimated."
