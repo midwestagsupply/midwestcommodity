@@ -1,8 +1,8 @@
 {
   "schema": "emmert-cash-bids/2",
-  "generated": "2026-12-23T13:50:37.974Z",
-  "observed": "2026-12-23T13:50:21.553Z",
-  "pricedAt": "2026-12-23T13:50:21.553Z",
+  "generated": "2026-12-23T14:00:45.765Z",
+  "observed": "2026-12-23T14:00:25.255Z",
+  "pricedAt": "2026-12-23T14:00:25.255Z",
   "status": "ok",
   "terms": {
     "licence": "CC0-1.0",
