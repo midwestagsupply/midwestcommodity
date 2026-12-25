@@ -1,21 +1,14 @@
 {
   "schema": "emmert-cash-bids/2",
-  "generated": "2026-12-25T06:50:40.263Z",
-  "observed": "2026-12-25T06:50:17.115Z",
-  "pricedAt": "2026-12-25T01:10:21.073Z",
-  "status": "ok",
+  "generated": "2026-12-25T07:00:50.133Z",
+  "observed": null,
+  "pricedAt": null,
+  "status": "stale",
   "terms": {
     "licence": "CC0-1.0",
     "note": "Cash bids and basis are the posting companies' own numbers, free to use, reproduce and redistribute. No exchange-licensed futures prices are included. Bids are indications, not offers, and change without notice. Call the elevator to confirm before hauling.",
     "contact": "accounting@midwestagsupply.com"
   },
-  "count": 1,
-  "bids": [
-    {
-      "commodity": "Corn",
-      "delivery": "December",
-      "basis": -0.72,
-      "cashPrice": 3.74
-    }
-  ]
+  "count": 0,
+  "bids": []
 }
