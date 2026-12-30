@@ -12,13 +12,13 @@
   "contact": "accounting@midwestagsupply.com",
   "price_note": "Corn futures are delayed at least 10 min. Pricing is provided for informational purposes only.",
   "manual": null,
-  "updated_at": "2026-12-01T19:06:01.398Z",
+  "updated_at": "2026-12-30T16:37:05.544Z",
   "updated_by": "midwestagsupply",
   "basis": -0.85,
   "basisHarvest": -0.72,
   "months": {
     "December": {
-      "basis": -0.72,
+      "basis": -0.69,
       "publish": true
     },
     "January": {
